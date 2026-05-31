@@ -1,0 +1,43 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Thavrix Monitoring",
+    "tags": ["thavrix", "monitoring"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "type": "stat",
+        "title": "Total Transactions",
+        "targets": [
+          { "expr": "transactions_total" }
+        ],
+        "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 }
+      },
+      {
+        "type": "stat",
+        "title": "Failed Transactions",
+        "targets": [
+          { "expr": "transactions_failed_total" }
+        ],
+        "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 }
+      },
+      {
+        "type": "graph",
+        "title": "Transactions Over Time",
+        "targets": [
+          { "expr": "transactions_total" }
+        ],
+        "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 }
+      },
+      {
+        "type": "graph",
+        "title": "API Latency",
+        "targets": [
+          { "expr": "http_request_duration_seconds_bucket" }
+        ],
+        "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 }
+      }
+    ]
+  },
+  "overwrite": true
+}

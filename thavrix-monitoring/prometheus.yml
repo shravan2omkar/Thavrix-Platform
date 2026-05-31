@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'thavrix-api'
+    static_configs:
+      - targets: ['thavrix-api:4000']

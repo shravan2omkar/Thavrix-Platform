@@ -1,0 +1,15 @@
+# Node.js / React
+node_modules/
+dist/
+*.log
+
+# Environment files
+.env
+.env.*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+
+# Docs
+ThavrixDocs.pdf

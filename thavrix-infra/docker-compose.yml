@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  thavrix-web:
+    build: ../apps/thavrix-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - thavrix-api
+
+  thavrix-api:
+    build: ../thavrix-api
+    ports:
+      - "4000:4000"
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@thavrix-db:5432/thavrix
+    depends_on:
+      - thavrix-db
+
+  thavrix-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: thavrix
+    volumes:
+      - ./db-data:/var/lib/postgresql/data
+      - ../thavrix-db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ../thavrix-monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    depends_on:
+      - thavrix-api
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount dashboards.yml as a file, not a folder
+      - ../thavrix-monitoring/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml
+      - ../thavrix-monitoring/thavrix-dashboard.json:/etc/grafana/provisioning/dashboards/thavrix-dashboard.json
+    depends_on:
+      - prometheus
